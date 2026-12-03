@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joelihanta Parfait Rasolofondranohatra — Web Developer &amp; Data Scientist</title>
+  <meta name="description" content="Portfolio of Joelihanta Parfait Rasolofondranohatra, a web developer and data scientist. Experience with Symfony, Vue.js, PHP, and applied machine learning — including work at NetProjects, TEAMTIC Madagascar, and BNI Madagascar.">
+  <meta name="author" content="Joelihanta Parfait Rasolofondranohatra">
+  <meta name="theme-color" content="#2f3548">
+  <meta property="og:title" content="Joelihanta Parfait Rasolofondranohatra — Web Developer &amp; Data Scientist">
+  <meta property="og:description" content="Full-stack engineering, platform reliability, and applied machine learning.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="portrait.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var preferDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (!stored && preferDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            paper: { DEFAULT: "#f3efe8", dark: "#13151b" },
+            surface: { DEFAULT: "#fffdf9", dark: "#1c1f28" },
+            ink: { DEFAULT: "#1a1d27", soft: "#4e5360", dark: "#efe9e1", "dark-soft": "#b4aea4" },
+            navy: { DEFAULT: "#2f3548", muted: "#3d4458" },
+            copper: { DEFAULT: "#9a6b3f", light: "#c9a882" },
+            line: { DEFAULT: "#d8d2c8", dark: "#2e3340" }
+          },
+          fontFamily: {
+            serif: ["Fraunces", "Georgia", "serif"],
+            sans: ["Source Sans 3", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          maxWidth: {
+            content: "70rem"
+          }
+        }
+      }
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body { font-feature-settings: "ss01", "kern"; }
+      .font-serif { font-optical-sizing: auto; }
+    }
+  </style>
+  <style>
+    :root { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    .timeline-rail::before {
+      content: "";
+      position: absolute;
+      left: 0.4375rem;
+      top: 0.4rem;
+      bottom: 0.4rem;
+      width: 1px;
+      background: currentColor;
+      opacity: 0.22;
+    }
+    @media (min-width: 768px) {
+      .timeline-rail::before { left: 16.75rem; }
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans antialiased dark:bg-paper-dark dark:text-ink-dark">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-navy focus:px-3 focus:py-2 focus:text-paper">Skip to content</a>
+
+  <header class="sticky top-0 z-40 border-b border-line/80 bg-paper/85 backdrop-blur-md dark:border-line-dark dark:bg-paper-dark/85">
+    <div class="mx-auto flex max-w-content items-center justify-between gap-4 px-5 py-3 md:px-8">
+      <a href="#top" class="flex items-center gap-3 text-ink no-underline dark:text-ink-dark" aria-label="Back to top">
+        <span class="flex h-9 w-9 items-center justify-center rounded-md bg-navy font-serif text-sm font-semibold tracking-wide text-copper-light">JR</span>
+        <span class="hidden text-sm font-medium tracking-wide sm:inline">Joelihanta Rasolofondranohatra</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-[0.95rem] text-ink-soft dark:text-ink-dark-soft lg:flex" aria-label="Primary">
+        <a href="#about" class="hover:text-ink dark:hover:text-ink-dark">About</a>
+        <a href="#experience" class="hover:text-ink dark:hover:text-ink-dark">Experience</a>
+        <a href="#skills" class="hover:text-ink dark:hover:text-ink-dark">Skills</a>
+        <a href="#machine-learning" class="hover:text-ink dark:hover:text-ink-dark">Machine learning</a>
+        <a href="#education" class="hover:text-ink dark:hover:text-ink-dark">Education</a>
+        <a href="#contact" class="hover:text-ink dark:hover:text-ink-dark">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button type="button" id="theme-toggle" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-soft hover:bg-surface hover:text-ink dark:border-line-dark dark:text-ink-dark-soft dark:hover:bg-surface-dark dark:hover:text-ink-dark" aria-label="Toggle dark mode">
+          <svg id="icon-sun" class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6.2 6.2 7.6 7.6M16.4 16.4l1.4 1.4M6.2 17.8 7.6 16.4M16.4 7.6l1.4-1.4" stroke-linecap="round"></path>
+          </svg>
+          <svg id="icon-moon" class="block h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M17.5 14.5A7 7 0 0 1 9.5 6.5 7 7 0 1 0 17.5 14.5Z" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <button type="button" id="menu-toggle" class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-line text-ink-soft hover:bg-surface lg:hidden dark:border-line-dark dark:text-ink-dark-soft dark:hover:bg-surface-dark" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-nav" class="hidden border-t border-line px-5 py-3 dark:border-line-dark lg:hidden">
+      <nav class="flex flex-col gap-3 text-sm" aria-label="Mobile">
+        <a href="#about" class="py-1">About</a>
+        <a href="#experience" class="py-1">Experience</a>
+        <a href="#skills" class="py-1">Skills</a>
+        <a href="#machine-learning" class="py-1">Machine learning</a>
+        <a href="#education" class="py-1">Education</a>
+        <a href="#contact" class="py-1">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="mx-auto max-w-content px-5 pb-16 pt-12 md:px-8 md:pb-24 md:pt-20">
+      <div class="grid items-center gap-10 md:grid-cols-[auto,1fr] md:gap-14">
+        <img src="portrait.png" width="224" height="224" alt="Portrait of Joelihanta Parfait Rasolofondranohatra" class="h-36 w-36 rounded-full object-cover ring-[3px] ring-copper-light/70 justify-self-start shadow-sm md:h-56 md:w-56">
+        <div>
+          <p class="mb-3 text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">Portfolio</p>
+          <h1 class="font-serif text-[2.15rem] font-semibold leading-[1.15] tracking-tight text-navy dark:text-ink-dark sm:text-5xl">
+            Joelihanta Parfait<br class="hidden sm:block"> Rasolofondranohatra
+          </h1>
+          <p class="mt-4 text-xl text-ink-soft dark:text-ink-dark-soft">Web Developer &amp; Data Scientist</p>
+          <p class="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+            I build and operate full-stack web applications, lead engineering work on reliability and code quality, and apply statistical learning to practical problems — from credit-risk scoring to operational research.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="mailto:joelyrasolofondranohatra@gmail.com" class="inline-flex items-center rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-paper hover:bg-navy-muted dark:bg-copper dark:text-navy dark:hover:bg-copper-light">Email me</a>
+            <a href="https://github.com/JoelyBem" class="inline-flex items-center rounded-full border border-line px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface dark:border-line-dark dark:text-ink-dark dark:hover:bg-surface-dark">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="border-t border-line dark:border-line-dark">
+      <div class="mx-auto grid max-w-content gap-8 px-5 py-16 md:grid-cols-[14rem,1fr] md:gap-12 md:px-8 md:py-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">01 — About</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-navy dark:text-ink-dark">A brief introduction</h2>
+        </div>
+        <div class="max-w-2xl space-y-5 text-[1.05rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+          <p>
+            I am a web developer and data scientist with a path that runs from applied statistics into product engineering. At <strong class="font-semibold text-ink dark:text-ink-dark">NetProjects</strong>, I served as Chief Technology Officer after working as a senior full-stack developer on Symfony and Vue.js systems. Before that, I led PHP development and built Symfony applications at <strong class="font-semibold text-ink dark:text-ink-dark">TEAMTIC Madagascar</strong>, and worked as a data scientist for <strong class="font-semibold text-ink dark:text-ink-dark">BNI Madagascar</strong> as a service provider — analyzing the impact of the health crisis on loan default rates, then updating and deploying a credit-scoring model.
+          </p>
+          <p>
+            Alongside professional work, I have experimented with machine learning across several domains — customer churn, image classification, board-game strategy, and text analysis — and placed second in a Zindi.africa competition on ambulance deployment in Nairobi.
+          </p>
+          <p>
+            I work in English, French, and Malagasy.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="border-t border-line dark:border-line-dark">
+      <div class="mx-auto grid max-w-content gap-8 px-5 py-16 md:grid-cols-[14rem,1fr] md:gap-12 md:px-8 md:py-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">02 — Experience</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-navy dark:text-ink-dark">Professional timeline</h2>
+        </div>
+        <ol class="timeline-rail relative space-y-10 md:pl-0">
+          <li class="grid gap-2 md:grid-cols-[15.5rem,1fr] md:gap-8">
+            <p class="pl-7 text-sm font-medium text-ink-soft dark:text-ink-dark-soft md:pl-0 md:whitespace-nowrap">April 2024 – November 2026</p>
+            <div class="relative pl-7 md:pl-0">
+              <span class="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-copper md:left-[-1.55rem]" aria-hidden="true"></span>
+              <h3 class="font-serif text-xl font-semibold text-navy dark:text-ink-dark">Chief Technology Officer</h3>
+              <p class="mt-0.5 text-sm font-medium text-copper dark:text-copper-light">NetProjects</p>
+              <ul class="mt-3 list-disc space-y-1 pl-5 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+                <li>Monitored applications and server performance</li>
+                <li>Ensured application availability at all times</li>
+                <li>Carried out code reviews</li>
+              </ul>
+            </div>
+          </li>
+          <li class="grid gap-2 md:grid-cols-[15.5rem,1fr] md:gap-8">
+            <p class="pl-7 text-sm font-medium text-ink-soft dark:text-ink-dark-soft md:pl-0 md:whitespace-nowrap">March 2023 – April 2024</p>
+            <div class="relative pl-7 md:pl-0">
+              <span class="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-copper md:left-[-1.55rem]" aria-hidden="true"></span>
+              <h3 class="font-serif text-xl font-semibold text-navy dark:text-ink-dark">Senior Full-Stack Symfony + Vue.js Developer</h3>
+              <p class="mt-0.5 text-sm font-medium text-copper dark:text-copper-light">NetProjects</p>
+              <ul class="mt-3 list-disc space-y-1 pl-5 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+                <li>Developed new product features</li>
+                <li>Fixed bugs across the stack</li>
+                <li>Set up monitoring systems</li>
+              </ul>
+            </div>
+          </li>
+          <li class="grid gap-2 md:grid-cols-[15.5rem,1fr] md:gap-8">
+            <p class="pl-7 text-sm font-medium text-ink-soft dark:text-ink-dark-soft md:pl-0 md:whitespace-nowrap">April 2022 – March 2023</p>
+            <div class="relative pl-7 md:pl-0">
+              <span class="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-copper md:left-[-1.55rem]" aria-hidden="true"></span>
+              <h3 class="font-serif text-xl font-semibold text-navy dark:text-ink-dark">Lead PHP Developer</h3>
+              <p class="mt-0.5 text-sm font-medium text-copper dark:text-copper-light">TEAMTIC Madagascar</p>
+              <ul class="mt-3 list-disc space-y-1 pl-5 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+                <li>Designed and developed an e-learning platform</li>
+                <li>Led the feasibility study and wrote the requirements document</li>
+                <li>Conducted security audits and source-code reviews to improve the maintainability of legacy applications</li>
+              </ul>
+            </div>
+          </li>
+          <li class="grid gap-2 md:grid-cols-[15.5rem,1fr] md:gap-8">
+            <p class="pl-7 text-sm font-medium text-ink-soft dark:text-ink-dark-soft md:pl-0 md:whitespace-nowrap">February 2021 – March 2022</p>
+            <div class="relative pl-7 md:pl-0">
+              <span class="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-copper md:left-[-1.55rem]" aria-hidden="true"></span>
+              <h3 class="font-serif text-xl font-semibold text-navy dark:text-ink-dark">Full-Stack Symfony Developer</h3>
+              <p class="mt-0.5 text-sm font-medium text-copper dark:text-copper-light">TEAMTIC Madagascar</p>
+              <ul class="mt-3 list-disc space-y-1 pl-5 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+                <li>Developed a prison administration management system</li>
+                <li>Built software features and fixed bugs</li>
+                <li>Deployed and monitored the software</li>
+              </ul>
+            </div>
+          </li>
+          <li class="grid gap-2 md:grid-cols-[15.5rem,1fr] md:gap-8">
+            <p class="pl-7 text-sm font-medium text-ink-soft dark:text-ink-dark-soft md:pl-0 md:whitespace-nowrap">January 2021 – September 2021</p>
+            <div class="relative pl-7 md:pl-0">
+              <span class="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full bg-copper md:left-[-1.55rem]" aria-hidden="true"></span>
+              <h3 class="font-serif text-xl font-semibold text-navy dark:text-ink-dark">Data Scientist</h3>
+              <p class="mt-0.5 text-sm font-medium text-copper dark:text-copper-light">BNI Madagascar <span class="font-normal text-ink-soft dark:text-ink-dark-soft">(service provider)</span></p>
+              <ul class="mt-3 list-disc space-y-1 pl-5 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+                <li>Analyzed the impact of the health crisis on loan default rates</li>
+                <li>Updated the scoring model to reflect current trends</li>
+                <li>Deployed the new model</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="skills" class="border-t border-line dark:border-line-dark">
+      <div class="mx-auto grid max-w-content gap-8 px-5 py-16 md:grid-cols-[14rem,1fr] md:gap-12 md:px-8 md:py-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">03 — Skills</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-navy dark:text-ink-dark">Languages and tools</h2>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2">
+          <article class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Front end</h3>
+            <p class="mt-3 text-[1.02rem] leading-relaxed">JavaScript, Vue.js, React, HTML, CSS, Bootstrap, Tailwind</p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Back end</h3>
+            <p class="mt-3 text-[1.02rem] leading-relaxed">PHP, Symfony, Yii2, Laravel</p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Databases</h3>
+            <p class="mt-3 text-[1.02rem] leading-relaxed">MySQL, PostgreSQL</p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Infrastructure and delivery</h3>
+            <p class="mt-3 text-[1.02rem] leading-relaxed">Infrastructure as code, Jenkins, GitHub Actions, Docker, Docker Swarm, Zabbix</p>
+          </article>
+          <article class="rounded-2xl border border-copper/30 bg-surface p-6 sm:col-span-2 dark:border-copper-light/25 dark:bg-surface-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Currently working with</h3>
+            <p class="mt-3 text-[1.02rem] leading-relaxed">Go, including MCP servers, and Java Spring for REST APIs</p>
+          </article>
+          <article class="rounded-2xl border border-line bg-surface p-6 sm:col-span-2 dark:border-line-dark dark:bg-surface-dark">
+            <h3 class="text-sm font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Languages</h3>
+            <p class="mt-3 text-[1.02rem] leading-relaxed">English, French, and Malagasy</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="machine-learning" class="border-t border-line dark:border-line-dark">
+      <div class="mx-auto grid max-w-content gap-8 px-5 py-16 md:grid-cols-[14rem,1fr] md:gap-12 md:px-8 md:py-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">04 — Machine learning</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-navy dark:text-ink-dark">Selected work</h2>
+        </div>
+        <div>
+          <p class="mb-8 max-w-2xl text-[1.05rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">
+            Experimentation with machine learning algorithms applied to several domains, using tools such as scikit-learn and PyTorch.
+          </p>
+          <ul class="grid gap-4 sm:grid-cols-2">
+            <li class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-ink-dark">Customer churn prediction</h3>
+              <p class="mt-2 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Predicted the probability of customer churn.</p>
+            </li>
+            <li class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-ink-dark">Image classification</h3>
+              <p class="mt-2 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Image classification using neural networks.</p>
+            </li>
+            <li class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-ink-dark">Board-game strategy</h3>
+              <p class="mt-2 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Found an optimal strategy in a board game.</p>
+            </li>
+            <li class="rounded-2xl border border-line bg-surface p-6 dark:border-line-dark dark:bg-surface-dark">
+              <h3 class="font-serif text-lg font-semibold text-navy dark:text-ink-dark">Text analysis and generation</h3>
+              <p class="mt-2 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Text analysis and generation with scikit-learn and PyTorch.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="border-t border-line dark:border-line-dark">
+      <div class="mx-auto grid max-w-content gap-8 px-5 py-16 md:grid-cols-[14rem,1fr] md:gap-12 md:px-8 md:py-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">05 — Education</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-navy dark:text-ink-dark">Studies and certifications</h2>
+        </div>
+        <ol class="space-y-9">
+          <li>
+            <p class="text-sm font-medium text-ink-soft dark:text-ink-dark-soft">March 2017 – 2021</p>
+            <h3 class="mt-1 font-serif text-xl font-semibold text-navy dark:text-ink-dark">MISA Antananarivo</h3>
+            <p class="mt-1 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Program focused on computer science and project management. Earned a Bachelor’s degree in 2018 and completed a Master’s degree in 2020.</p>
+          </li>
+          <li>
+            <p class="text-sm font-medium text-ink-soft dark:text-ink-dark-soft">September 2020 – January 2021</p>
+            <h3 class="mt-1 font-serif text-xl font-semibold text-navy dark:text-ink-dark">Zindi.africa certification — 2nd place</h3>
+            <p class="mt-1 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Certification for second place in a Zindi.africa competition on finding an optimal strategy for deploying ambulances in Nairobi.</p>
+          </li>
+          <li>
+            <p class="text-sm font-medium text-ink-soft dark:text-ink-dark-soft">September 2019 – October 2019</p>
+            <h3 class="mt-1 font-serif text-xl font-semibold text-navy dark:text-ink-dark">IT Security summer school</h3>
+            <p class="mt-1 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Summer school dedicated to computer security, covering cryptography, securing websites and servers, and securing interconnected devices.</p>
+          </li>
+          <li>
+            <p class="text-sm font-medium text-ink-soft dark:text-ink-dark-soft">July 2019 – August 2019</p>
+            <h3 class="mt-1 font-serif text-xl font-semibold text-navy dark:text-ink-dark">CIMPA Research School</h3>
+            <p class="mt-1 text-[1.02rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">Research school on statistical learning: introduction to statistical learning methods, deep learning, advanced algorithms, and sparse learning.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="border-t border-line dark:border-line-dark">
+      <div class="mx-auto grid max-w-content gap-8 px-5 py-16 md:grid-cols-[14rem,1fr] md:gap-12 md:px-8 md:py-20">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-copper dark:text-copper-light">06 — Contact</p>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-navy dark:text-ink-dark">Get in touch</h2>
+        </div>
+        <div class="max-w-xl">
+          <p class="text-[1.05rem] leading-relaxed text-ink/90 dark:text-ink-dark/90">The best way to reach me is by email. I am also on LinkedIn and GitHub.</p>
+          <ul class="mt-8 space-y-4 text-[1.05rem]">
+            <li>
+              <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">Email</span>
+              <a class="mt-1 inline-block font-medium text-navy underline decoration-copper/40 underline-offset-4 hover:decoration-copper dark:text-ink-dark" href="mailto:joelyrasolofondranohatra@gmail.com">joelyrasolofondranohatra@gmail.com</a>
+            </li>
+            <li>
+              <span class="block text-xs font-semibold uppercase tracking-[0.16em] text-copper dark:text-copper-light">GitHub</span>
+              <a class="mt-1 inline-block font-medium text-navy underline decoration-copper/40 underline-offset-4 hover:decoration-copper dark:text-ink-dark" href="https://github.com/JoelyBem">github.com/JoelyBem</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line dark:border-line-dark">
+    <div class="mx-auto flex max-w-content flex-col gap-2 px-5 py-8 text-sm text-ink-soft dark:text-ink-dark-soft md:flex-row md:items-center md:justify-between md:px-8">
+      <p>© 2026 Joelihanta Parfait Rasolofondranohatra</p>
+      <p>Web Developer &amp; Data Scientist</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById("theme-toggle");
+      var menuBtn = document.getElementById("menu-toggle");
+      var menu = document.getElementById("mobile-nav");
+
+      toggle.addEventListener("click", function () {
+        var isDark = root.classList.toggle("dark");
+        try { localStorage.setItem("theme", isDark ? "dark" : "light"); } catch (e) {}
+      });
+
+      menuBtn.addEventListener("click", function () {
+        var open = menu.classList.toggle("hidden") === false;
+        menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      });
+
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.add("hidden");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.setAttribute("aria-label", "Open menu");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
